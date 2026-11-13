@@ -1,0 +1,38 @@
+fileFormatVersion: 2
+guid: b2000001000000000000000000000001
+ModelImporter:
+  serializedVersion: 23200
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_City_DarkAlloy
+    second: {fileID: 2100000, guid: c1710001000000000000000000000001, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_City_LightPlating
+    second: {fileID: 2100000, guid: c1710001000000000000000000000002, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_City_NeonCyan
+    second: {fileID: 2100000, guid: c1710001000000000000000000000003, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_City_NeonOrange
+    second: {fileID: 2100000, guid: c1710001000000000000000000000004, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_City_GlassDark
+    second: {fileID: 2100000, guid: c1710001000000000000000000000005, type: 2}
+  meshes:
+    globalScale: 1
+    useFileScale: 1
+    addCollider: 0
+    isReadable: 1
+  materialImportMode: 2
+  materialLocation: 0
