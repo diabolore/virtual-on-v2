@@ -1,8 +1,10 @@
+using System.Collections.Generic;
 using UnityEngine;
+using VirtualOnRevived.Core;
 
 namespace VirtualOnRevived.Environment
 {
-    public class DestructibleCrystal : MonoBehaviour
+    public class DestructibleCrystal : MonoBehaviour, IDamageable
     {
         [Header("Health")]
         [SerializeField] private float maxHealth = 80f;
@@ -18,25 +20,51 @@ namespace VirtualOnRevived.Environment
         [SerializeField] private GameObject explosionVfxPrefab;
 
         private float _currentHealth;
-        private bool _isDestroyed = false;
+        private bool _isDestroyed;
+        private bool _isInitialized;
 
-        public float CurrentHealth => _currentHealth;
-        public bool IsDestroyed => _isDestroyed;
-
-        private void Start()
+        public float CurrentHealth
         {
-            _currentHealth = maxHealth;
+            get
+            {
+                EnsureInitialized();
+                return _currentHealth;
+            }
+        }
+
+        public bool IsDestroyed
+        {
+            get
+            {
+                EnsureInitialized();
+                return _isDestroyed;
+            }
+        }
+
+        private void Awake()
+        {
+            EnsureInitialized();
+        }
+
+        private void EnsureInitialized()
+        {
+            if (_isInitialized) return;
+
+            _currentHealth = float.IsNaN(maxHealth) ? 0f : Mathf.Max(0f, maxHealth);
+            _isDestroyed = _currentHealth <= 0f;
             if (stumpCollider != null)
             {
                 stumpCollider.enabled = false;
             }
+            _isInitialized = true;
         }
 
         public void TakeDamage(float amount)
         {
-            if (_isDestroyed) return;
+            EnsureInitialized();
+            if (float.IsNaN(amount) || amount <= 0f || _isDestroyed) return;
 
-            _currentHealth -= amount;
+            _currentHealth = Mathf.Max(0f, _currentHealth - amount);
             if (_currentHealth <= 0f)
             {
                 ExplodeAndDestroy();
@@ -45,8 +73,10 @@ namespace VirtualOnRevived.Environment
 
         public void ExplodeAndDestroy()
         {
+            EnsureInitialized();
             if (_isDestroyed) return;
             _isDestroyed = true;
+            _currentHealth = 0f;
 
             // Trigger AoE damage
             TriggerAoEExplosion();
@@ -66,24 +96,24 @@ namespace VirtualOnRevived.Environment
         private void TriggerAoEExplosion()
         {
             Collider[] hits = Physics.OverlapSphere(transform.position, explosionRadius, damageableLayers);
+            HashSet<IDamageable> damagedTargets = new HashSet<IDamageable>();
+            HashSet<Rigidbody> pushedBodies = new HashSet<Rigidbody>();
+
             foreach (Collider hit in hits)
             {
-                if (hit.gameObject == gameObject) continue;
+                if (hit == null || hit.transform.IsChildOf(transform)) continue;
 
-                // Damage mechs
-                if (hit.TryGetComponent(out MechHealth health))
+                IDamageable target = hit.GetComponentInParent<IDamageable>();
+                if (target != null && !ReferenceEquals(target, this) && damagedTargets.Add(target))
                 {
-                    health.TakeDamage(explosionDamage);
-                }
-                else if (hit.GetComponentInParent<MechHealth>() is MechHealth parentHealth)
-                {
-                    parentHealth.TakeDamage(explosionDamage);
+                    target.TakeDamage(explosionDamage);
                 }
 
-                // Add physics impulse
-                if (hit.attachedRigidbody != null && !hit.attachedRigidbody.isKinematic)
+                // Add physics impulse once per attached dynamic Rigidbody
+                Rigidbody body = hit.attachedRigidbody;
+                if (body != null && !body.isKinematic && pushedBodies.Add(body))
                 {
-                    hit.attachedRigidbody.AddExplosionForce(explosionForce, transform.position, explosionRadius, 1f, ForceMode.Impulse);
+                    body.AddExplosionForce(explosionForce, transform.position, explosionRadius, 1f, ForceMode.Impulse);
                 }
             }
         }

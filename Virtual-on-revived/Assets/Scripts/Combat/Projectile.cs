@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.Pool;
 
-namespace Combat
+namespace VirtualOnRevived.Combat
 {
     public class Projectile : MonoBehaviour
     {

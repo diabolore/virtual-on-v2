@@ -2,55 +2,58 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Pool;
 
-public class ObjectPoolManager : MonoBehaviour
+namespace VirtualOnRevived.Core
 {
-    public static ObjectPoolManager Instance { get; private set; }
-    
-    private Dictionary<GameObject, IObjectPool<GameObject>> _pools = new Dictionary<GameObject, IObjectPool<GameObject>>();
-
-    private void Awake()
+    public class ObjectPoolManager : MonoBehaviour
     {
-        if (Instance == null)
-        {
-            Instance = this;
-        }
-        else
-        {
-            Destroy(gameObject);
-        }
-    }
+        public static ObjectPoolManager Instance { get; private set; }
+        
+        private Dictionary<GameObject, IObjectPool<GameObject>> _pools = new Dictionary<GameObject, IObjectPool<GameObject>>();
 
-    public GameObject Get(GameObject prefab, Vector3 position, Quaternion rotation)
-    {
-        if (!_pools.ContainsKey(prefab))
+        private void Awake()
         {
-            _pools[prefab] = new ObjectPool<GameObject>(
-                createFunc: () => Instantiate(prefab),
-                actionOnGet: (obj) => {
-                    obj.transform.position = position;
-                    obj.transform.rotation = rotation;
-                    obj.SetActive(true);
-                },
-                actionOnRelease: (obj) => obj.SetActive(false),
-                actionOnDestroy: (obj) => Destroy(obj),
-                collectionCheck: false,
-                defaultCapacity: 20,
-                maxSize: 100
-            );
+            if (Instance == null)
+            {
+                Instance = this;
+            }
+            else
+            {
+                Destroy(gameObject);
+            }
         }
 
-        return _pools[prefab].Get();
-    }
+        public GameObject Get(GameObject prefab, Vector3 position, Quaternion rotation)
+        {
+            if (!_pools.ContainsKey(prefab))
+            {
+                _pools[prefab] = new ObjectPool<GameObject>(
+                    createFunc: () => Instantiate(prefab),
+                    actionOnGet: (obj) => {
+                        obj.transform.position = position;
+                        obj.transform.rotation = rotation;
+                        obj.SetActive(true);
+                    },
+                    actionOnRelease: (obj) => obj.SetActive(false),
+                    actionOnDestroy: (obj) => Destroy(obj),
+                    collectionCheck: false,
+                    defaultCapacity: 20,
+                    maxSize: 100
+                );
+            }
 
-    public void Release(GameObject prefab, GameObject instance)
-    {
-        if (_pools.TryGetValue(prefab, out var pool))
-        {
-            pool.Release(instance);
+            return _pools[prefab].Get();
         }
-        else
+
+        public void Release(GameObject prefab, GameObject instance)
         {
-            Destroy(instance);
+            if (_pools.TryGetValue(prefab, out var pool))
+            {
+                pool.Release(instance);
+            }
+            else
+            {
+                Destroy(instance);
+            }
         }
     }
 }

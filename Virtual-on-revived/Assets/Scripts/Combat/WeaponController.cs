@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Combat
+namespace VirtualOnRevived.Combat
 {
     public class WeaponController : MonoBehaviour
     {

@@ -104,6 +104,8 @@ Virtual-on-revived/crashlytics-build.properties
 # TestRunner generated files
 InitTestScene*.unity*
 Virtual-on-revived/InitTestScene*.unity*
+test-results.xml
+Virtual-on-revived/test-results.xml
 
 # Addressables default ignores, before user customizations
 Virtual-on-revived/ServerData

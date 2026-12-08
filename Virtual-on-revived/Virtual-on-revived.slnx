@@ -1,4 +1,8 @@
 ﻿<Solution>
+  <Project Path="VirtualOnRevived.Runtime.csproj" />
+  <Project Path="VirtualOnRevived.Tests.EditMode.csproj" />
   <Project Path="Assembly-CSharp.csproj" />
+  <Project Path="VirtualOnRevived.Editor.csproj" />
+  <Project Path="VirtualOnRevived.Tests.PlayMode.csproj" />
   <Project Path="Assembly-CSharp-Editor.csproj" />
 </Solution>

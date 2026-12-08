@@ -21,23 +21,34 @@ namespace VirtualOnRevived.Core
 
         private void Awake()
         {
-            _defaultGravity = Physics.gravity;
-
-            if (overrideGravity)
-            {
-                Physics.gravity = customGravity;
-                _gravityOverridden = true;
-            }
-
+            ApplyGravityOverride();
             ConfigurePhysicsMatrix();
         }
 
         private void OnDestroy()
         {
-            if (_gravityOverridden)
+            RestoreGravity();
+        }
+
+        public void ApplyGravityOverride()
+        {
+            if (!overrideGravity) return;
+
+            if (!_gravityOverridden)
             {
-                Physics.gravity = _defaultGravity;
+                _defaultGravity = Physics.gravity;
+                _gravityOverridden = true;
             }
+
+            Physics.gravity = customGravity;
+        }
+
+        public void RestoreGravity()
+        {
+            if (!_gravityOverridden) return;
+
+            Physics.gravity = _defaultGravity;
+            _gravityOverridden = false;
         }
 
         private void ConfigurePhysicsMatrix()

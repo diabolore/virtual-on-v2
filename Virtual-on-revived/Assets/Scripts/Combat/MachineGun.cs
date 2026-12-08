@@ -2,7 +2,7 @@ using UnityEngine;
 using System;
 using UnityEngine.Pool;
 
-namespace Combat
+namespace VirtualOnRevived.Combat
 {
     public class MachineGun : WeaponBase
     {

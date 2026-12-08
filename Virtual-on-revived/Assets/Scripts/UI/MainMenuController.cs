@@ -20,7 +20,7 @@ namespace VirtualOnRevived.UI
         [SerializeField] private TextMeshProUGUI statusText;
 
         [Header("Scene Navigation")]
-        [SerializeField] private string selectionSceneName = "SelectionScene";
+        [SerializeField] private string selectionSceneName = "CityArena";
 
         private void Start()
         {

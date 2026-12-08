@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5734fc36e003d8c45a423c4a9e15c763, type: 3}
+  m_Name: VanguardProfile
+  m_EditorClassIdentifier: Assembly-CSharp::VirtualOnRevived.Core.MechProfile
+  mechName: Vanguard
+  mechId: vanguard
+  description: Balanced all-rounder hero mech equipped with energy rifle and plasma sword.
+  baseHealth: 1000
+  baseSpeed: 15
+  mobilityRating: 75
+  menuIcon: {fileID: 0}
+  gameplayPrefab: {fileID: 2828956001935300285, guid: 885685c367691c84f8f91f4b1dbea8aa, type: 3}
+  previewPrefab: {fileID: 919132149155446097, guid: fbde0a82f4a48bc4d86c58851788045d, type: 3}

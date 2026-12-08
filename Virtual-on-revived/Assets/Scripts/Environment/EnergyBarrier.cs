@@ -1,5 +1,5 @@
 using UnityEngine;
-using Combat;
+using VirtualOnRevived.Combat;
 
 namespace VirtualOnRevived.Environment
 {
